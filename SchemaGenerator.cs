@@ -484,8 +484,6 @@ internal sealed class XsdWriter {
 
     public void StartSchema() {
         _writer.WriteStartElement("xs", "schema", Namespace);
-        _writer.WriteAttributeString("elementFormDefault", "unqualified");
-        _writer.WriteAttributeString("attributeFormDefault", "unqualified");
     }
 
     public void EndSchema() {
