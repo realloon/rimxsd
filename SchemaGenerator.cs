@@ -210,7 +210,15 @@ public sealed class SchemaGenerator(GeneratorOptions options) {
         IReadOnlyList<FieldDefinition> fields,
         string minOccurs,
         string maxOccurs) {
-        writer.Start("element", ("name", name), ("minOccurs", minOccurs), ("maxOccurs", maxOccurs));
+        writer.Start("element", ("name", name));
+        if (minOccurs != "1") {
+            writer.Attribute("minOccurs", minOccurs);
+        }
+
+        if (maxOccurs != "1") {
+            writer.Attribute("maxOccurs", maxOccurs);
+        }
+
         if (fields.Count == 1) {
             WriteValueType(writer, fields[0].FieldType);
         } else {
